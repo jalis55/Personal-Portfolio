@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe, Server, Terminal, Brain, BookOpen } from "lucide-react";
+import { Globe, Server, Terminal, Brain, BookOpen, Database } from "lucide-react";
 
 function useReveal(threshold = 0.1) {
   const ref = useRef(null);
@@ -60,13 +60,14 @@ export default function Skills() {
   const [ref, visible] = useReveal(0.06);
 
   const categories = [
-    { title: "Frontend", icon: Globe, color: "#0d9488", skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3"], progress: 85 },
     { title: "Backend", icon: Server, color: "#14b8a6", skills: ["Python", "Django", "FastAPI", "Flask", "PostgreSQL", "MongoDB", "Redis"], progress: 80 },
+    { title: "Frontend", icon: Globe, color: "#0d9488", skills: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3"], progress: 85 },
+    { title: "Data Engineering", icon: Database, color: "#14b8a6", skills: ["SQL", "ETL/ELT", "dbt Core", "Snowflake", "Apache Airflow", "PySpark", "Databricks", "Delta Lake", "Data Quality Testing"] },
+    { title: "Applied AI & Machine Learning", icon: Brain, color: "#0d9488", skills: ["RAG", "Text Embeddings", "FAISS", "LangChain", "Groq API", "OCR", "Scikit-learn"] },
     { title: "DevOps", icon: Terminal, color: "#f59e0b", skills: ["Docker", "Git", "GitHub Actions"], progress: 70 },
-    { title: "AI / ML", icon: Brain, color: "#0d9488", skills: ["Scikit-learn", "LangChain", "Prompt Engineering", "LLMs", "RAG"], progress: 75 },
   ];
 
-  const learning = ["AI/ML", "Data Engineering", "Kubernetes", "AWS"];
+  const learning = ["Deep Learning", "Kubernetes", "AWS"];
 
   return (
     <>
@@ -127,9 +128,11 @@ export default function Skills() {
                     <span key={s} className="skill-pill" onMouseEnter={e => { e.currentTarget.style.background = `${color}12`; e.currentTarget.style.borderColor = `${color}25`; e.currentTarget.style.color = `${color}cc`; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(30,41,59,.4)"; e.currentTarget.style.borderColor = "rgba(30,41,59,.5)"; e.currentTarget.style.color = "#64748b"; }}>{s}</span>
                   ))}
                 </div>
-                <div className="flex justify-center">
-                  <CircularSkill label={`${progress}%`} percentage={progress} color={color} />
-                </div>
+                {progress && (
+                  <div className="flex justify-center">
+                    <CircularSkill label={`${progress}%`} percentage={progress} color={color} />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -140,7 +143,7 @@ export default function Skills() {
               <p className="text-[10px] text-emerald-400/50 tracking-[0.2em] uppercase">Always Learning</p>
             </div>
             <h3 className="text-xl md:text-2xl font-bold text-white mb-3">Staying ahead of the curve</h3>
-            <p className="text-zinc-500 text-sm max-w-lg mx-auto mb-5 font-light leading-relaxed">Technology evolves rapidly — and so do I. Currently deepening expertise in AI/ML, data engineering, and cloud architectures.</p>
+            <p className="text-zinc-500 text-sm max-w-lg mx-auto mb-5 font-light leading-relaxed">Currently studying deep learning and cloud infrastructure.</p>
             <div className="flex flex-wrap justify-center gap-3">
               {learning.map((tag) => (
                 <span key={tag} className="learn-pill"><span className="learn-dot" />{tag}</span>

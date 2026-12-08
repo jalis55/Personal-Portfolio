@@ -68,7 +68,7 @@ export default function About() {
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4">
               <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #0d9488, #14b8a6, #f59e0b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>About Me</span>
             </h2>
-            <p className="text-zinc-500 max-w-xl mx-auto text-sm md:text-base leading-relaxed font-light">Full-stack developer blending seamless UX with smart AI — from React interfaces to Python backends and LangChain agents.</p>
+            <p className="text-zinc-500 max-w-xl mx-auto text-sm md:text-base leading-relaxed font-light">Software engineer with 4+ years of experience in Python backends, full-stack development, and SQL optimization, with hands-on work in data engineering and applied AI.</p>
           </div>
 
           {/* Main content */}
@@ -112,16 +112,16 @@ export default function About() {
                   Turning bold ideas into <span style={{ backgroundImage: "linear-gradient(135deg, #0d9488, #f59e0b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>reality</span>
                 </h3>
                 <p className="text-zinc-500 text-sm leading-relaxed font-light mb-3">
-                  I started coding in college, sparked by a Python script that automated my study notes. What began as curiosity evolved into a career blending full-stack development with AI innovation.
+                  At Leadsoft, I optimized SQL Server stored procedures and brought one reporting workflow from about seven minutes down to 45 seconds. My data engineering projects include tested dbt and Snowflake pipelines that turn raw data into models for reporting.
                 </p>
                 <p className="text-zinc-500 text-sm leading-relaxed font-light">
-                  Today I build scalable apps using React, Django, and FastAPI — integrating ML tools like Scikit-learn and LangChain to power intelligent features.
+                  At Khacharighor, I build Django and React applications and work on a chatbot for company FAQs and policies using PDF ingestion, LangChain, embeddings, and FAISS search.
                 </p>
               </div>
 
               {/* Highlight cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {highlights.map(({ icon: Icon, title, desc, color }, i) => (
+                {highlights.map(({ icon: Icon, title, desc, color }) => (
                   <div key={title} className="hl-card">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: `${color}15`, border: `1px solid ${color}25` }}>
                       <Icon className="w-5 h-5" style={{ color }} />

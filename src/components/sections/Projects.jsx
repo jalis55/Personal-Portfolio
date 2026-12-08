@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Github, Star, Eye } from "lucide-react";
+import { Github, Star } from "lucide-react";
 
-import p1 from './project_images/bos.webp';
+import fastInvestment from './project_images/fast-investment-backoffice.webp';
+import fastInvestmentPng from './project_images/fast-investment-backoffice.png';
+import kitchenSync from './project_images/kitchensync.webp';
+import kitchenSyncPng from './project_images/kitchensync.png';
+import unSaid from './project_images/unsaid.webp';
+import unSaidPng from './project_images/unsaid.png';
 import p2 from './project_images/reserva.webp';
 import p3 from './project_images/kb.webp';
 import p4 from './project_images/ats.webp';
 import p5 from './project_images/pricepulse.webp';
-import p1Png from './project_images/bos.png';
 import p2Png from './project_images/reserva.png';
 import p3Png from './project_images/kb.png';
 import p4Png from './project_images/ats.png';
@@ -61,7 +65,6 @@ function FeaturedCard({ project, index }) {
               <img src={project.fallback || project.image} alt={project.title} width={900} height={455} loading="lazy" decoding="async" className="proj-img" style={{ opacity: imgLoaded ? 1 : 0, transition: "opacity 0.4s ease, transform 0.5s cubic-bezier(.22,1,.36,1)", transform: isHovered ? "scale(1.06)" : "scale(1)" }} onLoad={() => setImgLoaded(true)} />
             </picture>
             <div className="proj-img-overlay" />
-            {isHovered && <div className="absolute inset-0 flex items-center justify-center z-20" style={{ background: "rgba(0,0,0,.25)" }}><span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500/90 text-white text-sm font-medium backdrop-blur-sm"><Eye className="w-4 h-4" /> View Live</span></div>}
           </div>
         </div>
         <div className="proj-content-pane">
@@ -77,7 +80,6 @@ function FeaturedCard({ project, index }) {
             ))}
           </div>
           <div className="flex gap-3">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="proj-btn-primary" onMouseEnter={e => { e.currentTarget.style.background = "rgba(13,148,136,.18)"; e.currentTarget.style.borderColor = "rgba(13,148,136,.45)"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(13,148,136,.08)"; e.currentTarget.style.borderColor = "rgba(13,148,136,.2)"; }}><ExternalLink className="w-4 h-4" />Live Demo</a>
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="proj-btn-ghost" onMouseEnter={e => { e.currentTarget.style.background = "rgba(30,41,59,.85)"; e.currentTarget.style.borderColor = "rgba(100,116,139,.5)"; e.currentTarget.style.color = "#d4d8df"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(30,41,59,.4)"; e.currentTarget.style.borderColor = "rgba(71,85,109,.4)"; e.currentTarget.style.color = "#64748b"; }}><Github className="w-4 h-4" />Code</a>
           </div>
         </div>
@@ -117,7 +119,6 @@ function SmallCard({ project }) {
           {project.technologies.length > 3 && <span className="proj-tech-pill-sm proj-tech-overflow">+{project.technologies.length - 3}</span>}
         </div>
         <div className="flex gap-2">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="proj-btn-sm-primary flex-1" onMouseEnter={e => { e.currentTarget.style.background = "rgba(13,148,136,.12)"; e.currentTarget.style.borderColor = "rgba(13,148,136,.35)"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(13,148,136,.05)"; e.currentTarget.style.borderColor = "rgba(13,148,136,.15)"; }}><ExternalLink className="w-3 h-3" />Demo</a>
           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="proj-btn-sm-ghost flex-1" onMouseEnter={e => { e.currentTarget.style.background = "rgba(30,41,59,.8)"; e.currentTarget.style.borderColor = "rgba(100,116,139,.45)"; e.currentTarget.style.color = "#d4d8df"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(30,41,59,.4)"; e.currentTarget.style.borderColor = "rgba(71,85,109,.35)"; e.currentTarget.style.color = "#64748b"; }}><Github className="w-3 h-3" />Code</a>
         </div>
       </div>
@@ -129,7 +130,36 @@ export default function Projects() {
   const [ref, sectionVisible] = useReveal(0.05);
 
   const projects = [
-    { title: "Back Office Software", description: "Complete back office software for tracking mutual investment on the share market.", image: p1, fallback: p1Png, technologies: ["Django", "Django REST", "Redis", "React", "Tailwind"], liveUrl: "https://fast-inv-ltd.netlify.app/", githubUrl: "https://github.com/jalis55/FastInvestment-BOS", featured: true },
+    {
+      title: "Fast Investment Backoffice",
+      description: "Unified six investment operations in one workspace by building a React dashboard and Django REST API for projects, trades, customer accounts, advisor commissions, profit disbursements, and reporting.",
+      image: fastInvestment,
+      fallback: fastInvestmentPng,
+      technologies: ["React", "Django REST Framework", "Redis"],
+      liveUrl: "https://fastinvestment-bos.vercel.app/",
+      githubUrl: "https://github.com/jalis55/FastInvestment-BOS",
+      featured: true,
+    },
+    {
+      title: "KitchenSync — Restaurant Management System",
+      description: "Coordinated restaurant operations across four staff roles by building role-based workspaces for orders, reservations, and menus, with live order updates between the floor and kitchen.",
+      image: kitchenSync,
+      fallback: kitchenSyncPng,
+      technologies: ["React", "Django REST Framework", "Django Channels", "Redis"],
+      liveUrl: "https://restaurant-management-system-rho-three.vercel.app/",
+      githubUrl: "https://github.com/jalis55/Restaurant-Management-System",
+      featured: true,
+    },
+    {
+      title: "UnSaid — Anonymous Opinion",
+      description: "Enabled anonymous community discussion through three actions: publishing opinions, commenting, and reporting posts. Built a React public wall and added AI-assisted screening for submissions.",
+      image: unSaid,
+      fallback: unSaidPng,
+      technologies: ["React", "Django REST Framework", "Groq"],
+      liveUrl: "https://annynomous-opinion-frontend.vercel.app/",
+      githubUrl: "https://github.com/jalis55/Annynomous-opinion",
+      featured: true,
+    },
     { title: "E-Commerce Platform", description: "Full-stack e-commerce with real-time inventory, payments, and admin dashboard.", image: p3, fallback: p3Png, technologies: ["Django", "JavaScript", "PostgreSQL", "Bootstrap"], liveUrl: "https://khamari-bazar.onrender.com/", githubUrl: "https://github.com/jalis55/khamari-bazar", featured: true },
     { title: "Lunch Booking System", description: "Complete solution for managing lunch distributions and reducing wastage.", image: p2, fallback: p2Png, technologies: ["Django", "Django REST", "React", "Tailwind"], liveUrl: "#", githubUrl: "https://github.com/jalis55/reservation-app", featured: true },
     { title: "ATS Checker", description: "LLM-based application to check ATS score and recommend resume improvements.", image: p4, fallback: p4Png, technologies: ["Python", "Streamlit", "GROQ", "LangChain"], liveUrl: "https://ats-checker55.streamlit.app/", githubUrl: "https://github.com/jalis55/LLM--ATS-Checker", featured: false },
@@ -172,7 +202,6 @@ export default function Projects() {
         .proj-tech-pill { display:inline-flex; align-items:center; padding:3px 10px; border-radius:99px; font-size:11px; background:rgba(30,41,59,.4); border:1px solid rgba(30,41,59,.45); color:#64748b; transition:all .25s; cursor:default; }
         .proj-tech-pill:hover { transform:scale(1.05); background:rgba(13,148,136,.1); border-color:rgba(13,148,136,.25); color:#5eead4; }
 
-        .proj-btn-primary { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:10px; font-size:12px; font-weight:500; background:rgba(13,148,136,.1); border:1px solid rgba(13,148,136,.25); color:#5eead4; text-decoration:none; transition:all .25s; }
         .proj-btn-ghost { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:10px; font-size:12px; font-weight:400; background:rgba(30,41,59,.4); border:1px solid rgba(71,85,109,.4); color:#64748b; text-decoration:none; transition:all .25s; }
 
         .proj-small-card { position:relative; border-radius:18px; background:rgba(15,23,42,.45); border:1px solid rgba(30,41,59,.4); backdrop-filter:blur(16px); overflow:hidden; transition:border-color .25s, box-shadow .25s, transform .28s cubic-bezier(.34,1.56,.64,1); display:flex; flex-direction:column; }

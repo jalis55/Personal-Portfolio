@@ -30,7 +30,7 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const orbRef = useRef(null);
   const role = useTypedRole([
-    "Full-Stack Developer", "Python Expert", "Problem Solver", "AI/ML Enthusiast", "Data Engineer", "Clean Code Advocate",
+    "Software Engineer", "Python Backend", "Data Engineering", "Applied AI",
   ]);
 
   const socialLinks = [
@@ -132,7 +132,7 @@ export default function Hero() {
               <div className="horizon-glow w-32 my-8" />
 
               <p className="hero-bio text-zinc-500 text-sm md:text-base max-w-md leading-relaxed font-light mb-10">
-                Crafting exceptional digital experiences with modern technologies — AI, machine learning, and elegant architecture. Turning bold ideas into reality.
+                I build Python backends, SQL data pipelines, and AI applications that help people find answers in their documents.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -140,7 +140,7 @@ export default function Hero() {
                   View My Work
                   <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                 </a>
-                <a href="/[CV]Jalis_Mahamud_Tarif.pdf" download className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-medium text-zinc-400 cta-ghost">
+                <a href="/[CV]Jalis_Mahamud_Tarif.pdf" download="Jalis_Mahamud_Tarif.pdf" className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-medium text-zinc-400 cta-ghost">
                   <Download className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
                   Resume
                 </a>
